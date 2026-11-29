@@ -5,7 +5,7 @@ from rest_framework import filters, viewsets
 from cuentas.roles import ADMINISTRADOR, rol_de
 
 from .models import Participacion, Viaje, Viajero
-from .permissions import PermisosPorRol
+from api.permissions import PermisosPorRol
 from .serializers import (
     ParticipacionSerializer, ViajeroPublicSerializer, ViajeroSerializer, ViajeSerializer,
 )

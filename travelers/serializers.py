@@ -21,10 +21,11 @@ class ViajeroSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Ya existe un viajero con este correo.")
         return value
 
-class ViajeroPublicSerializer(serializers.ModelSerializer):
-    class Meta:
-        extra_kwargs = {
-            'correo': {'write_only': True}}
+class ViajeroPublicSerializer(ViajeroSerializer):
+    """Versión para perfiles no Administrador: el correo (dato privado) nunca se muestra.
+    Se puede enviar al crear/modificar, pero no aparece en las respuestas."""
+    class Meta(ViajeroSerializer.Meta):
+        extra_kwargs = {'correo': {'write_only': True}}
 
 class ViajeSerializer(serializers.ModelSerializer):
     """Viaje (solo lectura) con sus cupos. `confirmados` viene anotado desde la vista."""

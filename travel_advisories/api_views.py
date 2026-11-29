@@ -1,6 +1,6 @@
 from rest_framework import filters, viewsets
 
-from travelers.permissions import PermisosPorRol
+from api.permissions import PermisosPorRol
 
 from .models import Alerta
 from .serializers import AlertaSerializer
