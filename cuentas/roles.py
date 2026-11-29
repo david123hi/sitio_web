@@ -28,6 +28,8 @@ MODELOS_NEGOCIO = [
     ('travelers', 'viaje'), ('travelers', 'viajero'), ('travelers', 'participacion'),
     ('travel_advisories', 'alerta'), ('travel_advisories', 'vacuna'),
     ('travel_advisories', 'requisitovacuna'),
+    ('operaciones', 'reservadestino'), ('operaciones', 'reservamesa'),
+    ('operaciones', 'inscripcioncurso'), ('operaciones', 'suscripcionblog'),
 ]
 
 TODAS = ('view', 'add', 'change', 'delete')
@@ -49,7 +51,9 @@ def _permisos_supervisor():
 def _permisos_administrativo():
     # Solo consulta, más el registro de viajeros y de participaciones.
     permisos = [(app, modelo, ('view',)) for app, modelo in MODELOS_NEGOCIO]
-    reforzados = {('travelers', 'viajero'), ('travelers', 'participacion')}
+    reforzados = {('travelers', 'viajero'), ('travelers', 'participacion'),
+                  ('operaciones', 'reservadestino'), ('operaciones', 'reservamesa'),
+                  ('operaciones', 'inscripcioncurso'), ('operaciones', 'suscripcionblog')}
     return [
         (app, modelo, ('view', 'add') if (app, modelo) in reforzados else acciones)
         for app, modelo, acciones in permisos

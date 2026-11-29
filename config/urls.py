@@ -28,11 +28,17 @@ urlpatterns = [
     path('restaurantes/', include('restaurantes.urls')),
     path('viajes/', include('travelers.urls')),
     path('travel_advisories/', include('travel_advisories.urls')),
-    # Evaluación N°4: API RESTful con DRF
-        path('api/token/', TokenObtainPairView.as_view(), name='token_ontain_pair'),
-        path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
-        path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-        path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-        path('api/viajes/', include('travelers.api_urls')),
-        path('api/alertas/', include('travel_advisories.api_urls')),
+    # Evaluación N°4: API RESTful con DRF + JWT + Swagger
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/blog/', include('blog.api_urls')),
+    path('api/destinos/', include('destinos.api_urls')),
+    path('api/operaciones/', include('operaciones.api_urls')),
+    path('api/viajes/', include('travelers.api_urls')),
+    path('api/alertas/', include('travel_advisories.api_urls')),
 ]
+
+handler404 = 'api.exceptions.json_404'
+handler500 = 'api.exceptions.json_500'
