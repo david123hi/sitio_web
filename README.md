@@ -498,3 +498,11 @@ de datos, corregir errores de migraciones (por ejemplo, el error
 variables de entorno y el despliegue. Los prompts utilizados, las respuestas
 obtenidas y su aplicación en el proyecto se documentan en el Documento Técnico
 entregado junto al proyecto.
+
+## Evaluación Sumativa N°4 — API RESTful
+
+- Documentación interactiva (Swagger): `/api/docs/` · esquema: `/api/schema/`
+- Token JWT: `POST /api/token/` (usuario y contraseña) · renovar: `POST /api/token/refresh/`
+- Endpoints: `/api/blog/`, `/api/destinos/`, `/api/operaciones/reservas-destino/`, `/api/viajes/`, `/api/alertas/`
+- Los perfiles Administrador / Supervisor / Administrativo limitan acciones y campos visibles.
+- Pruebas: `python manage.py test` · Informe: `docs/Informe_Tecnico_Eva4.md` · Despliegue: `docs/DESPLIEGUE_EC2.md`
