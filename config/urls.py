@@ -13,7 +13,7 @@ basta con volver a agregar:  path('admin/', admin.site.urls)
 
 from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from api.schema import TokenObtenerView, TokenRenovarView
 
 urlpatterns = [
     path('operaciones/', include('operaciones.urls')),
@@ -29,8 +29,8 @@ urlpatterns = [
     path('viajes/', include('travelers.urls')),
     path('travel_advisories/', include('travel_advisories.urls')),
     # Evaluación N°4: API RESTful con DRF + JWT + Swagger
-    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/token/', TokenObtenerView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRenovarView.as_view(), name='token_refresh'),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('api/blog/', include('blog.api_urls')),
