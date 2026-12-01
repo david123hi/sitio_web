@@ -140,3 +140,25 @@ class TransaccionTests(ApiBase):
         r = self.client.get('/api/operaciones/reservas-destino/').json()
         self.assertNotIn('total_clp', r['results'][0])
 
+
+class RestaurantesCursosTests(ApiBase):
+    def test_restaurante_y_curso_por_rol(self):
+        from restaurantes.models import Restaurante, TipoCocina
+        from cursos.models import Area, Curso
+        tc = TipoCocina.objects.create(nombre='Chilena')
+        r = Restaurante.objects.create(slug='r', nombre='R', tipo_cocina=tc, ciudad='La Serena',
+                                       direccion='Calle 1', calificacion=4.5, descripcion='d')
+        ar = Area.objects.create(nombre='Web')
+        c = Curso.objects.create(titulo='Django', area=ar, instructor='X', duracion_horas=10,
+                                 precio_clp=5000, descripcion='d')
+        self.login('adm')
+        self.assertIn('direccion', self.client.get(f'/api/restaurantes/restaurantes/{r.pk}/').json())
+        self.assertIn('precio_clp', self.client.get(f'/api/cursos/cursos/{c.pk}/').json())
+        self.login('ayu')
+        self.assertNotIn('direccion', self.client.get(f'/api/restaurantes/restaurantes/{r.pk}/').json())
+        self.assertNotIn('precio_clp', self.client.get(f'/api/cursos/cursos/{c.pk}/').json())
+        self.assertEqual(self.client.delete(f'/api/cursos/cursos/{c.pk}/').status_code, 403)
+        self.login('adm')
+        self.assertEqual(self.client.post('/api/restaurantes/restaurantes/', {
+            'slug': 'x', 'nombre': 'X', 'tipo_cocina': tc.pk, 'ciudad': 'c', 'direccion': 'd',
+            'rango_precio': '$', 'calificacion': '9.0', 'descripcion': 'd'}, format='json').status_code, 400)
